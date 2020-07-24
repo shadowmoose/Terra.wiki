@@ -41,6 +41,6 @@ When the user loads Terra for the first time, the game uses an Elliptic Curve Al
 
 Whenever two users connect, they initiate a series of steps to complete the handshake protocol. The first step of this sequence involves sharing their own Public keys, as well as their `User ID`. The user signs their packet containing this information using their private key before sending the packet. 
 
-When each side receives the other's authentication packet, it first validates the ID. By hashing the public key, it is able to verify that this user's ID matches the ID they expect to be connected to. Finally, in order to validate the other side is really who they claim, the packet's signature is then validated using the confirmed public key.
+When each side receives the other's authentication packet, it first validates the ID. By hashing the received public key, it is able to verify that this user's ID matches the ID they expect to be connected to. Finally, in order to validate the other side is really who they claim, the packet's signature is then validated using the confirmed public key.
 
 When combined with a matchmaking server, this process allows users to host games and invite others simply by sharing their Host ID. This can be appended to the window as its hash, which will automatically connect the client to the Host.

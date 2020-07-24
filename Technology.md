@@ -21,13 +21,15 @@ All rendering done for Terrain (which is the vast majority of all board content)
 
 All Entities are placed onto a separate layer. Entities support animated sprites, but are far fewer in number than the tiles that form the Terrain beneath them, so redrawing these animations has limited impact on overall framerate. If these entities use animated Sprites, they are redrawn on timers. This layer also conditionally accepts user input, in order to drag Entities around the board.
 
-In the future it would be nice to switch all Sprite rendering to use an OffscreenCanvas & WebWorker, which should offer additional performance benefits. Currently this is not feasible with the lack of support in modern browsers.
++ In the future it would be nice to switch all Sprite rendering to use an OffscreenCanvas & WebWorker, which should offer additional performance benefits. Currently this is not feasible with the lack of support in modern browsers.
 
 ## Peer-to-Peer Connections
 Connections in Terra are handled via WebRTC. When you connect to a host or a client, all data is sent directly to them - with no server in-between. This connection is established using a [matchmaking server](#Server), and a [secure ID the Host generates](#Security). Once connected, the Host handles validating clients against known past users that were allowed into the lobby. Once connected, all data is transmitted as compressed Protocol Buffers. This encoding and compression is handled outside the main thread, inside a pair of Web Workers. Because of this arrangement, many active connections can be managed concurrently in the background, with minimal impact to the Host's network and UI responsiveness.
 
 ## Server
-Terra only uses a single server, briefly, for the matchmaking discovery phase. Connections are established to other users via [a secure ID they generate](#Security). During the initial connection phase each client must generate ICE Candidates and share them. The server facilitates this process until both clients are able to connect to each other, after which point the server is not used for any further communication. Currently this connection process is handled by PeerJS, though this is intended to be changed in the future in order to optimize performance.
+Terra only uses a single server, briefly, for the matchmaking discovery phase. Connections are established to other users via [a secure ID they generate](#Security). During the initial connection phase each client must generate ICE Candidates and share them. The server facilitates this process until both clients are able to connect to each other, after which point the server is not used for any further communication. 
+
++ Currently this connection process is handled by PeerJS, though this is intended to be changed in the future in order to optimize performance.
 
 ## Storage
 Terra does not rely on a server to store its data. Instead, all data is saved locally into the browser's IndexedDB - which is an indexed, transactional Object Store. This is abstracted somewhat by using the library `Dexie.js`, which provides nifty tools for easy migrations and Promise wrappers.

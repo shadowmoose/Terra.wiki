@@ -13,4 +13,4 @@ Additionally, there will (eventually) be added tools to help with common problem
 
 Terra is the successor to a previous program made by ShadowMoose, `Gaia`. Gaia was a similar platform, but it lacked core abilities such as zooming/panning, required a middleman server to connect users and save data, used outdated front-end software (jQuery), and had no support for animated entities.
 
-The current goal of the Terra project is to achieve full feature parity with Gaia, so that Gaia may be fully decommissioned. Currently, there are only a [few outstanding features](https://github.com/shadowmoose/Terra/projects) that remain before this milestone is reached.
+The current goal of the Terra project is to achieve full feature parity with Gaia, so that Gaia may be fully decommissioned. Currently, there are only a [few outstanding features](https://github.com/shadowmoose/Terra/projects/1) that remain before this milestone is reached.

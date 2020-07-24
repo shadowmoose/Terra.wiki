@@ -4,7 +4,7 @@ Terra makes use of a large collection of various tech in order to function. This
 Terra is built in TypeScript. The code is transpiled and minified into static JavaScript bundles, which can then be served via any file host. This project has several custom GitHub Actions, which run whenever code is updated or released. These actions rebuild the bundled site files, and push them to the live website branch to be served via GitHub Pages. This process ensures that any released code is available to the end-users almost immediately.
 
 ## Definitions
-Terra starts by defining a `Campaign`. This is simply a named wrapper, which serves to help users separate multiple groups of boards/entities/etc.
+Terra starts by defining a `Campaign`. This is simply a named "container", which serves to help hosts separate multiple groups of boards/entities/etc.
 
 In Terra, a `Board` represents two separate layers, containing Terrain and Entities. The users create separate boards for each area/zone/scenario they want to display to their users.
 

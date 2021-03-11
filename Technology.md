@@ -13,7 +13,7 @@ In Terra, a `Board` represents two separate layers, containing Terrain and Entit
 `Entities` are possibly-animated, and rendered on a separate layer from Terrain. They contain multiple properties, such as names and ownership status.
 
 ## User Interface
-The UI can be split into two separate components - the standard HTML interface, and the Canvas interface. The HTML-based interface is built using React. This interface is responsible for handling most user input - including setting up new connections, creating new Entities, and adding Terrain. It primarily makes use of the Material-UI library for all of its components. 
+The UI can be split into two separate components - the standard HTML interface, and the Canvas (WebGL) interface. The HTML-based interface is built using React. This interface is responsible for handling most user input - including setting up new connections, creating new Entities, and adding Terrain. It primarily makes use of the Material-UI library for all of its components. 
 
 The Canvas UI is separate from the React DOM tree, and manages more game-specific rendering. The maps Terra produce can be large enough that it is prohibitively difficult to render enough DOM elements to fully cover one board - especially with zooming/panning support in some cases enabling massive sections of the board to be visible at once. Thus, the game logic handles this itself via its own elements. The game controller injects its own DOM nodes into the document root, which are controlled outside of the React tree.
 

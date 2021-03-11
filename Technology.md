@@ -18,7 +18,7 @@ The UI can be split into two separate components - the standard HTML interface, 
 The Canvas UI is separate from the React DOM tree, and manages more game-specific rendering. The maps Terra produce can be large enough that it is prohibitively difficult to render enough DOM elements to fully cover one board - especially with zooming/panning support in some cases enabling massive sections of the board to be visible at once. Thus, the game logic handles this itself via its own elements. The game controller injects its own DOM nodes into the document root, which are controlled outside of the React tree.
 
 ## Drawing the Board
-All rendering done for Terra's game board is handled via WebGL. To help abstract this into a simple-to-use 2D layered plane, we use the `PIXI.js` library.
+All rendering done for Terra's game board is handled via `WebGL`. To help abstract this into a simple-to-use 2D layered plane, we use the `PIXI.js` library.
 
 All Sprites are loaded from a single spritesheet, which is decoded and kept on a Canvas in memory. For those familiar with 3D graphics, think of this sheet instead as a Texture Atlas. This atlas comes in two pieces (the image itself and a JSON data file) and is custom-generated in order to provide additional metadata about each image that other existing tools do not. Fitting all sprites onto one sheet speeds up startup time, as only one single HTTP request is needed before the game is ready to render any board. This single-sheet-in-memory approach is also extremely fast at creating new textures on the fly.
 
@@ -42,7 +42,7 @@ All of the peer-to-peer connection and management logic is abstracted away and h
 
 
 ## Storage
-Terra does not rely on a server to store its data. Instead, all data is saved locally into the browser's IndexedDB - which is an indexed, transactional Object Store. This is abstracted somewhat by using the library `Dexie.js`, which provides nifty tools for easy migrations and Promise wrappers.
+Terra does not rely on a server to store its data. Instead, all data is saved locally into the browser's `IndexedDB` - which is an indexed, transactional Object Store. This is abstracted somewhat by using the library `Dexie.js`, which provides nifty tools for easy migrations and Promise wrappers.
 
 Currently, Boards are saved as compressed UInt8Array buffers, which save a dramatic amount of disk space - at the cost of having to re-encode the board whenever it is changed. This encoding+compressing is handled asynchronously in Web Workers, so the impact on the user is minimal. Tests with storing each board as standard DB objects have proven less performant than desired, due to the vast number of tiles each board may store.
 
